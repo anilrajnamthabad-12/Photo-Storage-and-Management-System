@@ -12,7 +12,12 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 BACKEND_DIR = BASE_DIR / "backend"
 FRONTEND_DIR = BASE_DIR / "frontend"
-DATA_DIR = BACKEND_DIR / "data"
+IS_VERCEL = os.getenv("VERCEL", "").lower() in {"1", "true", "yes"} or bool(
+    os.getenv("VERCEL_ENV")
+)
+# Serverless filesystems (e.g. Vercel /var/task) are read-only; only /tmp is writable.
+WRITABLE_ROOT = Path("/tmp/luminavault") if IS_VERCEL else BACKEND_DIR
+DATA_DIR = WRITABLE_ROOT / "data"
 
 load_dotenv(BASE_DIR / ".env")
 
@@ -21,15 +26,33 @@ def _load_or_create_secret_key() -> str:
     env_key = os.getenv("SECRET_KEY", "").strip()
     if env_key:
         return env_key
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    key_file = DATA_DIR / ".secret_key"
-    if key_file.exists():
-        stored = key_file.read_text(encoding="utf-8").strip()
-        if len(stored) >= 32:
-            return stored
-    generated = secrets.token_hex(32)
-    key_file.write_text(generated, encoding="utf-8")
-    return generated
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        key_file = DATA_DIR / ".secret_key"
+        if key_file.exists():
+            stored = key_file.read_text(encoding="utf-8").strip()
+            if len(stored) >= 32:
+                return stored
+        generated = secrets.token_hex(32)
+        key_file.write_text(generated, encoding="utf-8")
+        return generated
+    except OSError:
+        return secrets.token_hex(32)
+
+
+def _default_sqlite_uri() -> str:
+    env_url = os.getenv("DATABASE_URL", "").strip()
+    if env_url:
+        if env_url.startswith("postgres://"):
+            env_url = "postgresql://" + env_url[len("postgres://"):]
+        return env_url
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        fallback = Path("/tmp/luminavault/data")
+        fallback.mkdir(parents=True, exist_ok=True)
+        return f"sqlite:///{(fallback / 'luminavault.db').as_posix()}"
+    return f"sqlite:///{(DATA_DIR / 'luminavault.db').as_posix()}"
 
 
 class Config:
@@ -44,16 +67,12 @@ class Config:
     # Examples:
     #   mysql+mysqlconnector://user:pass@localhost:3306/luminavault
     #   postgresql://user:pass@localhost:5432/luminavault
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    DEFAULT_SQLITE_PATH = (DATA_DIR / "luminavault.db").as_posix()
-    SQLALCHEMY_DATABASE_URI: str = os.getenv(
-        "DATABASE_URL", f"sqlite:///{DEFAULT_SQLITE_PATH}"
-    )
+    SQLALCHEMY_DATABASE_URI: str = _default_sqlite_uri()
 
     # Storage backend: "local" (default) or "s3"
     STORAGE_BACKEND: str = os.getenv("STORAGE_BACKEND", "local").lower()
     STORAGE_ROOT: Path = Path(
-        os.getenv("STORAGE_ROOT", str(BACKEND_DIR / "storage"))
+        os.getenv("STORAGE_ROOT", str(WRITABLE_ROOT / "storage"))
     ).resolve()
 
     # Optional AWS S3 settings (for STORAGE_BACKEND=s3)
@@ -80,7 +99,9 @@ class Config:
     SESSION_COOKIE_NAME: str = "luminavault_session"
     SESSION_COOKIE_HTTPONLY: bool = True
     SESSION_COOKIE_SAMESITE: str = "Lax"
-    SESSION_COOKIE_SECURE: bool = os.getenv("SESSION_COOKIE_SECURE", "false").lower() in {
+    SESSION_COOKIE_SECURE: bool = os.getenv(
+        "SESSION_COOKIE_SECURE", "true" if IS_VERCEL else "false"
+    ).lower() in {
         "1",
         "true",
         "yes",
