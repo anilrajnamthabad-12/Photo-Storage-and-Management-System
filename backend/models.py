@@ -18,6 +18,7 @@ from sqlalchemy import (
     event,
 )
 from sqlalchemy.engine import Engine
+from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import (
     DeclarativeBase,
     Mapped,
@@ -278,6 +279,7 @@ def init_db(database_uri: str) -> Engine:
     if database_uri.startswith("sqlite"):
         connect_args["check_same_thread"] = False
         engine_kwargs["connect_args"] = connect_args
+        engine_kwargs["poolclass"] = NullPool
 
     _engine = create_engine(database_uri, **engine_kwargs)
 
@@ -300,3 +302,9 @@ def get_session() -> Session:
     if db_session is None:
         raise RuntimeError("Database has not been initialized.")
     return db_session()
+
+
+def remove_session() -> None:
+    """Safely close and remove the current request-scoped SQLAlchemy session."""
+    if db_session is not None:
+        db_session.remove()

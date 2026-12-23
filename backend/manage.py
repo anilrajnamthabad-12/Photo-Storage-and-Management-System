@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.config import Config
-from backend.models import User, db_session, get_session, init_db
+from backend.models import User, get_session, init_db, remove_session
 from backend.security import (
     hash_password,
     validate_email,
@@ -66,8 +66,7 @@ def cmd_create_user(args: argparse.Namespace) -> None:
         db.commit()
         print(f'User "{username}" created successfully (user_id={user.user_id}).')
     finally:
-        if db_session is not None:
-            db_session.remove()
+        remove_session()
 
 
 def main() -> None:

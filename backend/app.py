@@ -5,11 +5,11 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from flask import Blueprint, Flask, jsonify, redirect, request, send_from_directory, url_for
+from flask import Blueprint, Flask, Response, jsonify, redirect, request, send_from_directory, url_for
 from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 
 from backend.config import Config, FRONTEND_DIR
-from backend.models import User, db_session, get_session, init_db
+from backend.models import User, get_session, init_db, remove_session
 from backend.routes.auth import auth_bp
 from backend.routes.dashboard import dashboard_bp
 from backend.routes.folders import folders_bp
@@ -29,7 +29,17 @@ pages_bp = Blueprint("pages", __name__)
 def index():
     if get_current_user() is not None:
         return redirect(url_for("pages.dashboard_page"))
-    return redirect(url_for("pages.login_page"))
+    return send_from_directory(PAGES_DIR, "index.html")
+
+
+@pages_bp.get("/robots.txt")
+def robots_txt():
+    return Response("User-agent: *\nAllow: /\nDisallow: /api/\n", mimetype="text/plain")
+
+
+@pages_bp.get("/favicon.ico")
+def favicon_ico():
+    return Response(status=204)
 
 
 @pages_bp.get("/login")
@@ -124,8 +134,7 @@ def _seed_env_admin(app: Flask) -> None:
                 db.commit()
                 app.logger.info("Initialized starter admin account: %s", username)
         finally:
-            if db_session is not None:
-                db_session.remove()
+            remove_session()
 
 
 def create_app(config_class: type[Config] = Config) -> Flask:
@@ -169,8 +178,7 @@ def create_app(config_class: type[Config] = Config) -> Flask:
     # Clean up request-scoped SQLAlchemy session
     @app.teardown_appcontext
     def _shutdown_session(_exception=None):
-        if db_session is not None:
-            db_session.remove()
+        remove_session()
 
     # Security headers
     @app.after_request
