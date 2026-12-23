@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Profile — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body data-page="profile">
+  <div id="appShell">
+    <main class="page-content" id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1>Customer Profile</h1>
+          <p>View and update your account details, contact information, and profile picture.</p>
+        </div>
+      </div>
+
+      <div class="profile-layout">
+        <div class="card profile-avatar-card">
+          <div class="profile-avatar-large" id="profileAvatarPreview">U</div>
+          <h3 id="profileCardName" style="margin:0 0 2px;">Loading...</h3>
+          <p id="profileCardUsername" style="margin:0 0 6px;color:var(--text-muted);font-size:13px;">@username</p>
+          <span class="badge badge-primary" id="profileCardJoined">Member</span>
+
+          <div style="display:grid;gap:8px;margin-top:20px;">
+            <input type="file" id="avatarFileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+            <button type="button" class="btn btn-primary btn-sm" id="uploadAvatarBtn">Upload Profile Picture</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="removeAvatarBtn" hidden>Remove Picture</button>
+          </div>
+          <p class="form-hint" style="margin:12px 0 0;">JPG, PNG, or WEBP up to 5 MB. Cropped automatically.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Personal &amp; Contact Information</h2>
+          </div>
+          <div class="card-body">
+            <div id="profileAlert" class="alert" hidden></div>
+            <form id="profileForm" novalidate>
+              <div class="form-grid" style="margin-bottom:20px;">
+                <div class="form-group">
+                  <label for="profFullName">Full Name *</label>
+                  <input id="profFullName" type="text" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label for="profUsername">Username *</label>
+                  <input id="profUsername" type="text" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email Address *</label>
+                  <input id="profEmail" type="email" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Phone Number</label>
+                  <input id="profPhone" type="tel" class="input" placeholder="+1 555 234 5678">
+                </div>
+                <div class="form-group full">
+                  <label for="profAddress">Complete Address</label>
+                  <textarea id="profAddress" class="textarea" rows="3" placeholder="Street address, city, state, postal code, country"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="profCreatedAt">Account Creation Date</label>
+                  <input id="profCreatedAt" type="text" class="input" disabled>
+                </div>
+                <div class="form-group">
+                  <label for="profUserId">Customer ID</label>
+                  <input id="profUserId" type="text" class="input" disabled>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:10px;">
+                <button type="button" class="btn btn-secondary" id="resetProfileBtn">Revert Changes</button>
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/profile.js"></script>
+</body>
+</html>

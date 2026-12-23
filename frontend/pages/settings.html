@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Storage — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body data-page="settings">
+  <div id="appShell">
+    <main class="page-content" id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1>Settings &amp; Storage Analytics</h1>
+          <p>Review storage usage, update security credentials, and customize your workspace preferences.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Storage Quota Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Storage Utilization</h2>
+            <span class="badge badge-primary" id="settingsBackendBadge">LOCAL</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <strong style="font-size:22px;" id="settingsUsedText">&mdash;</strong>
+              <span style="color:var(--text-muted);font-size:13px;" id="settingsQuotaText">of &mdash;</span>
+            </div>
+            <div class="progress-track" style="height:10px;margin-bottom:18px;">
+              <div class="progress-fill" id="settingsStorageFill" style="width:0%;"></div>
+            </div>
+
+            <h3 style="font-size:13.5px;margin:0 0 12px;color:var(--text-secondary);">Breakdown by File Format</h3>
+            <div class="stat-bar-list" id="storageByTypeContainer"></div>
+          </div>
+        </div>
+
+        <!-- Storage by Folder -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Top Folders by Storage</h2>
+            <a href="/folders" class="btn btn-ghost btn-sm">Open Folders</a>
+          </div>
+          <div class="card-body">
+            <div class="stat-bar-list" id="storageByFolderContainer"></div>
+          </div>
+        </div>
+
+        <!-- Security / Change Password -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Security &amp; Password</h2>
+          </div>
+          <div class="card-body">
+            <div id="passwordAlert" class="alert" hidden></div>
+            <form id="changePasswordForm" novalidate>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="currentPassword">Current Password</label>
+                <input id="currentPassword" type="password" class="input" autocomplete="current-password" required>
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="newPassword">New Password</label>
+                <input id="newPassword" type="password" class="input" placeholder="8+ chars, letters &amp; numbers" autocomplete="new-password" required>
+              </div>
+              <div class="form-group" style="margin-bottom:18px;">
+                <label for="confirmNewPassword">Confirm New Password</label>
+                <input id="confirmNewPassword" type="password" class="input" autocomplete="new-password" required>
+              </div>
+              <button type="submit" class="btn btn-primary" id="changePasswordBtn">Update Password</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Preferences & System Info -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Preferences &amp; System Info</h2>
+          </div>
+          <div class="card-body" style="display:grid;gap:18px;">
+            <div class="form-group">
+              <label for="themeSelect">Interface Theme</label>
+              <select id="themeSelect" class="select">
+                <option value="light">Executive Light</option>
+                <option value="dark">Midnight Dark</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pageSizeSelect">Photos per Gallery Page</label>
+              <select id="pageSizeSelect" class="select">
+                <option value="12">12 photos</option>
+                <option value="24">24 photos (Recommended)</option>
+                <option value="48">48 photos</option>
+                <option value="72">72 photos</option>
+              </select>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;">
+              <div class="profile-summary-details" id="systemInfoContainer"></div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="exportMetadataBtn">Export Metadata (JSON)</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" id="settingsLogoutBtn">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/settings.js"></script>
+</body>
+</html>

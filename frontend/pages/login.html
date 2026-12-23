@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-hero">
+      <div class="auth-hero-brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <strong>LuminaVault</strong>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>Enterprise photo storage built for clarity &amp; control.</h1>
+        <p>Organize thousands of high-resolution photos into structured folders with protected backend storage, instant search, bulk downloads, and secure customer access.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <strong>Protected Private Vault</strong>
+              <span>bcrypt password hashing, CSRF tokens, and authenticated media streaming.</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <strong>Structured Folder Collections</strong>
+              <span>Dedicated folders with live photo counts, sorting, safe moves, and ZIP exports.</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <strong>Built for Large Libraries</strong>
+              <span>Multi-photo uploads, auto thumbnails, lazy loading, and server-side pagination.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        &copy; LuminaVault Business Photo Management System
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <strong style="font-size:18px;">LuminaVault</strong>
+        </div>
+
+        <!-- Sign In View -->
+        <section id="loginView">
+          <h2>Welcome back</h2>
+          <p class="auth-subtitle">Sign in to access your private photo library and folders.</p>
+
+          <div id="loginAlert" class="alert alert-error" hidden></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="loginUsername">Username or Email</label>
+              <input id="loginUsername" name="username" type="text" class="input" placeholder="Enter your username" autocomplete="username" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="loginPassword">Password</label>
+              <div class="password-field">
+                <input id="loginPassword" name="password" type="password" class="input" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" data-toggle-password="loginPassword" aria-label="Show password"></button>
+              </div>
+            </div>
+
+            <div class="auth-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" checked>
+                Keep me signed in
+              </label>
+              <button type="button" class="text-link" id="openForgotBtn">Forgot Password?</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit" id="loginSubmitBtn">
+              Sign In
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Need a customer account? <a href="/register" class="text-link">Create account</a>
+          </div>
+        </section>
+
+        <!-- Forgot Password View -->
+        <section id="forgotView" hidden>
+          <h2>Reset your password</h2>
+          <p class="auth-subtitle">Enter your username or email to generate a secure password reset token.</p>
+
+          <div id="forgotAlert" class="alert" hidden></div>
+          <div id="devTokenContainer" hidden></div>
+
+          <form id="forgotForm" novalidate>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="forgotIdentifier">Username or Email</label>
+              <input id="forgotIdentifier" type="text" class="input" placeholder="name@company.com or username" required>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit" id="forgotSubmitBtn">
+              Request Reset Link
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <button type="button" class="text-link" id="backToLoginFromForgot">Back to Sign In</button>
+            &nbsp;&middot;&nbsp;
+            <button type="button" class="text-link" id="openResetViewBtn">Have a token?</button>
+          </div>
+        </section>
+
+        <!-- Reset Password View -->
+        <section id="resetView" hidden>
+          <h2>Choose a new password</h2>
+          <p class="auth-subtitle">Enter your reset token and set a strong new password.</p>
+
+          <div id="resetAlert" class="alert" hidden></div>
+
+          <form id="resetForm" novalidate>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="resetToken">Reset Token</label>
+              <input id="resetToken" type="text" class="input" placeholder="Paste your reset token" required>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="resetNewPassword">New Password</label>
+              <div class="password-field">
+                <input id="resetNewPassword" type="password" class="input" placeholder="At least 8 characters with letters &amp; numbers" required>
+                <button type="button" class="password-toggle" data-toggle-password="resetNewPassword" aria-label="Show password"></button>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:18px;">
+              <label for="resetConfirmPassword">Confirm New Password</label>
+              <div class="password-field">
+                <input id="resetConfirmPassword" type="password" class="input" placeholder="Re-enter new password" required>
+                <button type="button" class="password-toggle" data-toggle-password="resetConfirmPassword" aria-label="Show password"></button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit" id="resetSubmitBtn">
+              Update Password
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <button type="button" class="text-link" id="backToLoginFromReset">Back to Sign In</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

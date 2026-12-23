@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Folders — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body data-page="folders">
+  <div id="appShell">
+    <main class="page-content" id="pageContent">
+      <!-- Folders Directory View -->
+      <div id="foldersListView">
+        <div class="page-header">
+          <div>
+            <h1>My Folders</h1>
+            <p>Organize your photo collections into dedicated folders. One folder is created per action.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="newFolderBtn"></button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="search-inline">
+              <span data-icon="search"></span>
+              <input type="search" id="folderSearchInput" class="input" placeholder="Search folders by name...">
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <label for="folderSortSelect" style="font-size:12.5px;color:var(--text-muted);font-weight:600;">Sort by</label>
+            <select id="folderSortSelect" class="select">
+              <option value="newest">Newest Created</option>
+              <option value="oldest">Oldest Created</option>
+              <option value="name_asc">Name (A &ndash; Z)</option>
+              <option value="name_desc">Name (Z &ndash; A)</option>
+              <option value="photos_desc">Most Photos</option>
+              <option value="recent">Recently Accessed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="foldersGridContainer"></div>
+      </div>
+
+      <!-- Opened Folder Detail View -->
+      <div id="folderDetailView" hidden>
+        <div class="breadcrumb">
+          <button type="button" id="backToFoldersBtn">My Folders</button>
+          <span>/</span>
+          <span class="current" id="activeFolderBreadcrumb">Folder</span>
+        </div>
+
+        <div class="page-header">
+          <div>
+            <h1 id="activeFolderTitle">Folder</h1>
+            <p id="activeFolderMeta">0 photos</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-soft btn-sm" id="folderShareBtn">Share</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="folderRenameBtn">Rename</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="folderDownloadZipBtn">Download ZIP</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="folderDeleteBtn">Delete Folder</button>
+            <a href="/upload" class="btn btn-primary" id="folderUploadLink">Upload Here</a>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="search-inline">
+              <span data-icon="search"></span>
+              <input type="search" id="folderPhotoSearch" class="input" placeholder="Search photos in folder...">
+            </div>
+            <input type="date" id="folderPhotoDateFrom" class="input" title="From date">
+            <input type="date" id="folderPhotoDateTo" class="input" title="To date">
+          </div>
+          <div class="toolbar-group">
+            <select id="folderPhotoSort" class="select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="name_asc">Name (A &ndash; Z)</option>
+              <option value="size_desc">Largest Size</option>
+            </select>
+            <button type="button" class="btn btn-ghost btn-sm" id="folderSelectAllBtn">Select All</button>
+          </div>
+        </div>
+
+        <div id="folderPhotosContainer"></div>
+        <div id="folderBulkBar" class="bulk-bar" hidden>
+          <div class="bulk-bar-left">
+            <span id="folderSelectedCount">0 selected</span>
+            <button type="button" class="btn btn-ghost btn-sm" style="color:#cbd5e1;" id="folderClearSelectBtn">Clear</button>
+          </div>
+          <div class="bulk-bar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="folderBulkMoveBtn">Move to Folder</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="folderBulkDownloadBtn">Download ZIP</button>
+            <button type="button" class="btn btn-danger btn-sm" id="folderBulkDeleteBtn">Delete</button>
+          </div>
+        </div>
+        <div id="folderPagination"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/folders.js"></script>
+</body>
+</html>

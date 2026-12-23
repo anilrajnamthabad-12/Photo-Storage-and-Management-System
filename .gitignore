@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+backend/data/
+backend/storage/
+*.db
+*.db-shm
+*.db-wal
+.secret_key
+.DS_Store
+Thumbs.db

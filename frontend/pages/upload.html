@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Photos — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body data-page="upload">
+  <div id="appShell">
+    <main class="page-content" id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1>Upload Photos</h1>
+          <p>Upload multiple JPG, JPEG, PNG, or WEBP photos directly to permanent backend storage.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="uploadNewFolderBtn">Create Folder</button>
+          <a href="/gallery" class="btn btn-ghost">Open Gallery</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="form-grid" style="margin-bottom:20px;align-items:end;">
+            <div class="form-group">
+              <label for="uploadFolderSelect">Destination Folder *</label>
+              <select id="uploadFolderSelect" class="select">
+                <option value="">Loading folders...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Upload Limits</label>
+              <div class="form-hint" id="uploadQuotaHint" style="padding:10px 13px;background:var(--surface-subtle);border-radius:10px;border:1px solid var(--border);">
+                Accepted: JPG, JPEG, PNG, WEBP &middot; Max 25 MB per photo
+              </div>
+            </div>
+          </div>
+
+          <div id="noFoldersNotice" class="alert alert-info" hidden>
+            You don&rsquo;t have any folders yet. Create your first folder above before uploading photos.
+          </div>
+
+          <div class="dropzone" id="uploadDropzone" tabindex="0" role="button" aria-label="Select or drag and drop photos">
+            <div class="dropzone-icon" data-icon="upload"></div>
+            <h3>Drag &amp; drop photos here, or click to browse</h3>
+            <p>Supports batch uploads of JPG, JPEG, PNG, and WEBP with live previews and progress tracking.</p>
+            <input type="file" id="uploadFileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden>
+          </div>
+
+          <div id="uploadOverallBar" class="upload-overall-bar" hidden>
+            <div class="upload-overall-top">
+              <span id="uploadProgressLabel">Uploading photos...</span>
+              <span id="uploadProgressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="uploadProgressFill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <div id="uploadQueueSection" hidden>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;">
+              <strong id="uploadQueueSummary">0 photos ready to upload</strong>
+              <div style="display:flex;gap:10px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="clearQueueBtn">Clear Queue</button>
+                <button type="button" class="btn btn-primary" id="startUploadBtn">Upload All Photos</button>
+              </div>
+            </div>
+            <div class="upload-queue" id="uploadQueueGrid"></div>
+          </div>
+
+          <div id="uploadResultsSection" hidden style="margin-top:22px;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/upload.js"></script>
+</body>
+</html>

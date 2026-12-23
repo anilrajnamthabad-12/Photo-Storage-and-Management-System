@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Photos — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body>
+  <header class="topbar" style="position:sticky;top:0;">
+    <div class="topbar-left">
+      <div class="brand-mark" style="width:34px;height:34px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      </div>
+      <div>
+        <strong style="font-size:15px;display:block;line-height:1.15;">LuminaVault</strong>
+        <span style="font-size:11px;color:var(--text-muted);">Shared Read-Only View</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+    </div>
+  </header>
+
+  <main class="page-content" style="max-width:1280px;">
+    <div id="shareErrorCard" class="card" hidden>
+      <div class="empty-state">
+        <div class="empty-state-icon" style="background:var(--danger-soft);color:var(--danger);" data-icon="shield"></div>
+        <h3>Link Unavailable</h3>
+        <p id="shareErrorMessage">This share link is invalid or has expired.</p>
+        <a href="/login" class="btn btn-primary btn-sm">Go to Sign In</a>
+      </div>
+    </div>
+
+    <div id="shareLockCard" class="card" hidden style="max-width:440px;margin:48px auto;">
+      <div class="card-body" style="padding:28px;">
+        <div class="empty-state-icon" data-icon="shield" style="margin-bottom:14px;"></div>
+        <h2 id="lockTitle" style="margin:0 0 6px;text-align:center;">Protected Share</h2>
+        <p style="margin:0 0 18px;text-align:center;color:var(--text-muted);font-size:13px;">Enter the passcode provided by the owner to view these photos.</p>
+        <div id="unlockAlert" class="alert alert-error" hidden></div>
+        <form id="unlockForm">
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="sharePasscodeInput">Passcode</label>
+            <input id="sharePasscodeInput" type="password" class="input" placeholder="Enter passcode" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="unlockBtn">Unlock Photos</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="shareContent" hidden>
+      <div class="page-header">
+        <div>
+          <h1 id="shareTitle">Shared Photos</h1>
+          <p id="shareSubtitle">Shared via LuminaVault</p>
+        </div>
+        <div class="header-actions">
+          <span class="badge badge-neutral" id="shareAccessBadge">Read Only</span>
+        </div>
+      </div>
+
+      <div id="shareGrid"></div>
+      <div id="sharePagination"></div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/share.js"></script>
+</body>
+</html>

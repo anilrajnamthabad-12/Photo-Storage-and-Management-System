@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body data-page="dashboard">
+  <div id="appShell">
+    <main class="page-content" id="pageContent">
+      <section class="welcome-banner">
+        <div>
+          <h1 id="welcomeHeading">Welcome back</h1>
+          <p>Manage your secure photo archive, organize folders, and keep every visual asset ready at a glance.</p>
+        </div>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-secondary" id="dashCreateFolderBtn">Create Folder</button>
+          <a href="/upload" class="btn btn-primary" id="dashQuickUploadBtn">Quick Upload</a>
+        </div>
+      </section>
+
+      <section class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Photos</span>
+            <div class="kpi-icon indigo" data-icon="image"></div>
+          </div>
+          <div class="kpi-value" id="statTotalPhotos">&mdash;</div>
+          <div class="kpi-meta">Stored permanently in vault</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Folders</span>
+            <div class="kpi-icon emerald" data-icon="folder"></div>
+          </div>
+          <div class="kpi-value" id="statTotalFolders">&mdash;</div>
+          <div class="kpi-meta">Organized collections</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Storage Used</span>
+            <div class="kpi-icon sky" data-icon="hardDrive"></div>
+          </div>
+          <div class="kpi-value" id="statStorageUsed">&mdash;</div>
+          <div class="progress-track"><div class="progress-fill" id="statStorageBar" style="width:0%;"></div></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Available Space</span>
+            <div class="kpi-icon amber" data-icon="shield"></div>
+          </div>
+          <div class="kpi-value" id="statStorageRemaining">&mdash;</div>
+          <div class="kpi-meta" id="statQuotaLabel">Of quota remaining</div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div style="display:grid;gap:20px;">
+          <div class="card">
+            <div class="card-header">
+              <h2>Recently Uploaded Photos</h2>
+              <a href="/gallery" class="btn btn-ghost btn-sm">View All</a>
+            </div>
+            <div class="card-body" id="recentPhotosContainer">
+              <div class="photo-grid compact">
+                <div class="skeleton" style="height:130px;"></div>
+                <div class="skeleton" style="height:130px;"></div>
+                <div class="skeleton" style="height:130px;"></div>
+                <div class="skeleton" style="height:130px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recently Accessed Folders</h2>
+              <a href="/folders" class="btn btn-ghost btn-sm">Manage Folders</a>
+            </div>
+            <div class="card-body" id="recentFoldersContainer">
+              <div class="skeleton" style="height:56px;margin-bottom:10px;"></div>
+              <div class="skeleton" style="height:56px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Customer Profile</h2>
+            <a href="/profile" class="btn btn-soft btn-sm">Edit Profile</a>
+          </div>
+          <div class="card-body" id="profileSummaryContainer">
+            <div class="skeleton" style="height:180px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

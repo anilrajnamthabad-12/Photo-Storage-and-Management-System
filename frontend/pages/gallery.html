@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery — LuminaVault</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+</head>
+<body data-page="gallery">
+  <div id="appShell">
+    <main class="page-content" id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1>Photo Gallery</h1>
+          <p id="gallerySubtitle">Browse, search, filter, and manage your stored photos with fast pagination.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="toggleSelectModeBtn">Select Photos</button>
+          <a href="/upload" class="btn btn-primary" id="galleryUploadBtn">Upload Photos</a>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <div class="search-inline">
+            <span data-icon="search"></span>
+            <input type="search" id="gallerySearch" class="input" placeholder="Search photo name...">
+          </div>
+          <select id="galleryFolderFilter" class="select">
+            <option value="">All Folders</option>
+          </select>
+          <select id="galleryTypeFilter" class="select">
+            <option value="">All Formats</option>
+            <option value="jpeg">JPG / JPEG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WEBP</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <input type="date" id="galleryDateFrom" class="input" aria-label="Uploaded from" title="Uploaded from date">
+          <input type="date" id="galleryDateTo" class="input" aria-label="Uploaded to" title="Uploaded to date">
+          <select id="gallerySort" class="select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="name_asc">Name (A &ndash; Z)</option>
+            <option value="name_desc">Name (Z &ndash; A)</option>
+            <option value="size_desc">Largest First</option>
+            <option value="size_asc">Smallest First</option>
+          </select>
+          <button type="button" class="btn btn-ghost btn-sm" id="galleryResetFiltersBtn">Reset</button>
+        </div>
+      </div>
+
+      <div id="galleryGridContainer"></div>
+
+      <div id="galleryBulkBar" class="bulk-bar" hidden>
+        <div class="bulk-bar-left">
+          <span id="gallerySelectedCount">0 selected</span>
+          <button type="button" class="btn btn-ghost btn-sm" style="color:#cbd5e1;" id="gallerySelectAllBtn">Select Page</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="color:#cbd5e1;" id="galleryClearSelectBtn">Clear</button>
+        </div>
+        <div class="bulk-bar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="galleryBulkMoveBtn">Move to Folder</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="galleryBulkDownloadBtn">Download ZIP</button>
+          <button type="button" class="btn btn-danger btn-sm" id="galleryBulkDeleteBtn">Delete Selected</button>
+        </div>
+      </div>
+
+      <div id="galleryPagination"></div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/gallery.js"></script>
+</body>
+</html>
